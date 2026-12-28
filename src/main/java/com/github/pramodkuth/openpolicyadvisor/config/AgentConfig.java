@@ -10,14 +10,26 @@ import org.springframework.context.annotation.Configuration;
 
 @Configuration
 public class AgentConfig {
+
     @Bean
-    public ChatClient chatClient(OllamaChatModel model, UserTools userTools, CallAdvisor advisor) {
-        return ChatClient.builder(model).defaultAdvisors(advisor)
-                .defaultTools(userTools).build();
+    public ChatClient chatClient(
+            OllamaChatModel model,
+            UserTools userTools,
+            CallAdvisor promptSafetyAdvisor,
+            CallAdvisor piiSafetyAdvisor) {
+        return ChatClient.builder(model)
+                .defaultAdvisors(promptSafetyAdvisor, piiSafetyAdvisor)
+                .defaultTools(userTools)
+                .build();
     }
 
     @Bean
-    public CallAdvisor advisor(OpenPolicyAdvisor.Builder builder) {
+    public CallAdvisor promptSafetyAdvisor(OpenPolicyAdvisor.Builder builder) {
         return builder.advisor("my-prompt-safety-advisor").build();
+    }
+
+    @Bean
+    public CallAdvisor piiSafetyAdvisor(OpenPolicyAdvisor.Builder builder) {
+        return builder.advisor("my-pii-safety-advisor").build();
     }
 }
