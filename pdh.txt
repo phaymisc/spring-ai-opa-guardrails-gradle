@@ -2,3 +2,12 @@ docker run -d -v ollama:/root/.ollama -p 11434:11434 --name ollama ollama/ollama
 
 now use another model , just add to the ollama container
 docker exec -it ollama ollama pull qwen2.5:1.5b
+
+~/Desktop/open-policy-ai-advisor-example/opa$ docker compose up -d
+
+docker start ollama
+docker logs -f ollama
+
+reload policy
+curl -X PUT http://localhost:8181/v1/policies/pii-policy \
+  --data-binary @opa/pii-policy.rego

@@ -12,6 +12,9 @@ target/
 .springBeans
 .sts4-cache
 
+.env
+.lock
+
 ### IntelliJ IDEA ###
 .idea
 *.iws

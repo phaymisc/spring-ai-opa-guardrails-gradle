@@ -12,7 +12,7 @@ allow if {
 contains_sensitive_data if {
     some word in ["password", "secret", "api_key", "ssn"]
     print("***** OPA FULL INPUT:", input)
-    print("******INPUT.PROMPT VALUE:", object.get(input, "prompt", "MISSING_PROMPT_KEY"))
+    print("******INPUT.userPrompt VALUE:", object.get(input, "userPrompt", "MISSING_PROMPT_KEY"))
 
     contains(lower(input.userPrompt), word)
 }

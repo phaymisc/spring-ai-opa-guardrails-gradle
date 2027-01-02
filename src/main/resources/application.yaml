@@ -1,7 +1,17 @@
 spring:
   application:
     name: OPAdvisorApp
+  config:
+    import: optional:file:.env[.properties]
   ai:
+    chat:
+      client:
+        enabled: false
+    openai:
+      api-key: ${OPENAI_API_KEY}
+      chat:
+        options:
+          model: gpt-4o-mini
     ollama:
       base-url: http://localhost:11434
       chat:
@@ -37,3 +47,14 @@ resilience4j:
       opa:
         max-attempts: 3
         wait-duration: 500ms
+
+logging:
+  file:
+    name: logs/multi-agent.log
+  pattern:
+    console: "%d{HH:mm:ss} %-5level [%logger{15}] - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} %-5level [%logger{20}] - %msg%n"
+  level:
+    root: WARN
+    com.example.multiagent: INFO
+    org.springframework.boot.web: INFO

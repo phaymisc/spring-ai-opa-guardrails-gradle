@@ -4,7 +4,7 @@ services:
   opa:
     image: openpolicyagent/opa:latest
     container_name: opa-server
-    command: run --server --addr=0.0.0.0:8181 /policies
+    command: run --server --addr=0.0.0.0:8181 --set=decision_logs.console=true /policies
     volumes:
       - ./policies:/policies:ro   # mount read-only
     ports:
